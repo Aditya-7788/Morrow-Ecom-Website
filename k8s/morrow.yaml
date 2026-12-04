@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: morrow
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: morrow
+  template:
+    metadata:
+      labels:
+        app: morrow
+    spec:
+      containers:
+        - name: morrow
+          image: morrow:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: morrow
+spec:
+  selector:
+    app: morrow
+  ports:
+    - port: 80
+      targetPort: 3000

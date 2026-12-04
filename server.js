@@ -225,6 +225,10 @@ function serveStatic(request, response, pathname) {
 
 const server = http.createServer(async (request, response) => {
   const url = new URL(request.url, "http://localhost");
+  if (url.pathname === "/health" && request.method === "GET") {
+    sendJson(response, 200, { status: "ok" });
+    return;
+  }
   if (url.pathname === "/api/products" && request.method === "GET") {
     sendJson(response, 200, products);
     return;
@@ -244,6 +248,6 @@ const server = http.createServer(async (request, response) => {
   serveStatic(request, response, url.pathname);
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, "0.0.0.0", () => {
   console.log(`Morrow Store is running at http://localhost:${PORT}`);
 });

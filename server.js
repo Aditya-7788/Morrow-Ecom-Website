@@ -223,8 +223,24 @@ function serveStatic(request, response, pathname) {
   });
 }
 
+const requestCounts = {};
+
 const server = http.createServer(async (request, response) => {
   const url = new URL(request.url, "http://localhost");
+  if (url.pathname === "/metrics" && request.method === "GET") {
+    let body = "# TYPE morrow_http_requests_total counter\n";
+    for (const [status, count] of Object.entries(requestCounts)) {
+      body += `morrow_http_requests_total{status="${status}"} ${count}\n`;
+    }
+    response.writeHead(200, { "Content-Type": "text/plain; version=0.0.4" });
+    response.end(body);
+    return;
+  }
+  if (url.pathname !== "/health") {
+    response.on("finish", () => {
+      requestCounts[response.statusCode] = (requestCounts[response.statusCode] || 0) + 1;
+    });
+  }
   if (url.pathname === "/health" && request.method === "GET") {
     sendJson(response, 200, { status: "ok" });
     return;

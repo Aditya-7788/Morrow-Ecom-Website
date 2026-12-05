@@ -27,9 +27,12 @@ apiVersion: v1
 kind: Service
 metadata:
   name: morrow
+  labels:
+    app: morrow
 spec:
   selector:
     app: morrow
   ports:
-    - port: 80
+    - name: http
+      port: 80
       targetPort: 3000

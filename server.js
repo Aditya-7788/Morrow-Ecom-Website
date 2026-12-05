@@ -251,3 +251,7 @@ const server = http.createServer(async (request, response) => {
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`Morrow Store is running at http://localhost:${PORT}`);
 });
+
+process.on("SIGTERM", () => {
+  server.close(() => process.exit(0));
+});

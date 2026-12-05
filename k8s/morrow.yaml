@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: morrow
-          image: ghcr.io/aditya-7788/morrow:6d525ea7ceed540e5d179ce3d601b9de6c488b9e
+          image: ghcr.io/aditya-7788/morrow:449448a5dd01c137d937e61b28aa64a6440ee94f
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3000
